@@ -145,7 +145,7 @@ jobs:
       # analyzer_past.py は JST 05:00〜05:59 かつ
       # 「同時間帯に success 済み or 実行中 run」がない場合だけ動かす
       - name: Run Past Analyzer (Past 4 Days)
-        if: steps.check_previous.outputs.skip != 'true' && steps.time.outputs.jst_hour == '10'
+        if: steps.check_previous.outputs.skip != 'true' && steps.time.outputs.jst_hour == '05'
         run: |
           python -u analyzer_past.py
 
