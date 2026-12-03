@@ -288,7 +288,13 @@ def update_sheet_with_retry(ws, range_name, values, max_retries=3):
     print(f"  !! 更新失敗: {range_name}")
 
 # ====== Gemini 共通呼び出し関数 ======
-def call_gemini_api(prompt: str, is_batch: bool = False, schema: dict = None) -> Any:
+def call_gemini_api(
+    prompt: str,
+    is_batch: bool = False,
+    schema: dict = None,
+    *,
+    model: str = "gemini-3.5-flash-lite",
+) -> Any:
     global DEBUG_PRINT_COUNT
     increment_request_count()
     client = get_current_gemini_client()
@@ -313,7 +319,7 @@ def call_gemini_api(prompt: str, is_batch: bool = False, schema: dict = None) ->
     for attempt in range(MAX_RETRIES):
         try:
             response = client.models.generate_content(
-                model='gemini-3.6-flash',
+                model=model,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -479,7 +485,12 @@ def analyze_comment_summary(text: str, target_company: str = "日産") -> Dict[s
         }
     }
     
-    result = call_gemini_api(prompt, is_batch=False, schema=schema)
+    result = call_gemini_api(
+        prompt,
+        is_batch=False,
+        schema=schema,
+        model="gemini-3.6-flash",
+    )
     return result if result else default
 
 # ====== スクレイピング関数群 ======
